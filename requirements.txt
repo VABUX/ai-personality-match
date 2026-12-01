@@ -10,3 +10,4 @@ hyperopt
 joblib
 streamlit
 fg-data-profiling
+mlflow
