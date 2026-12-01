@@ -223,19 +223,20 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+# Defining questions per slide
 SLIDES = [
     ["E1", "E3", "E4", "E5", "E7", "E9"],
     ["E10", "C4", "A4", "N1", "N2", "N3", "N4"],
     ["N5", "N6", "N7", "N8", "N9", "N10"],
 ]
 
+# Session state for navigation
 if "slide" not in st.session_state:
     st.session_state.slide = 0
 if "saved_demographics" not in st.session_state:
     st.session_state.saved_demographics = {"age": None, "gender": None, "hand": None}
 if "saved_answers" not in st.session_state:
     st.session_state.saved_answers = {code: None for code in ITEMS}
-
 
 def render_question(code: str):
     icon = QUESTION_ICONS[code]
