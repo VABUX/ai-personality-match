@@ -1,0 +1,12 @@
+pandas
+numpy
+matplotlib
+seaborn
+scipy
+scikit-learn
+ipykernel
+xgboost
+hyperopt
+joblib
+streamlit
+fg-data-profiling
