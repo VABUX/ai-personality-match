@@ -32,7 +32,7 @@ An end-to-end machine learning project and interactive **Streamlit** web applica
 ├── models/
 │   ├── original_pipeline.joblib
 │   └── original_label_encoder.joblib
-└── assets/                    # Persona images used in the Streamlit UI
+└── assets/                    # Persona images used in the Streamli
 ```
 
 ---
