@@ -4,10 +4,10 @@ An end-to-end machine learning project and interactive **Streamlit** web applica
 
 ## How It Works
 
-1. **Data & Preprocessing (`preprocessing.ipynb`)**
+1. **Data & Preprocessing (`eda.ipynb`)**
    - Starts from `Data/data.csv` (see `Data/codebook.txt` for item definitions and target rules).
    - Performs Exploratory Data Analysis (EDA), missing-value checks, distribution/correlation analysis, and data cleaning, then exports `Data/cleaned_data.csv`.
-2. **Model Training (`model_original.ipynb`)**
+2. **Model Training (`modeling.ipynb`)**
    - Splits the cleaned dataset into train/test sets and builds a scikit-learn preprocessing + classification pipeline.
    - Screens baseline models using 5-fold cross-validation, tunes hyperparameters with `hyperopt`, evaluates on the test set, and exports:
      - `models/original_pipeline.joblib`
@@ -21,8 +21,8 @@ An end-to-end machine learning project and interactive **Streamlit** web applica
 
 ```text
 ├── app.py                     # Streamlit web application
-├── preprocessing.ipynb        # EDA, data cleaning, and cleaned dataset export
-├── model_original.ipynb       # Model screening, hyperparameter tuning, and export
+├── eda.ipynb                  # EDA, data cleaning, and cleaned dataset export
+├── modeling.ipynb             # Model screening, hyperparameter tuning, and export
 ├── requirements.txt           # Python dependencies
 ├── .streamlit/
 │   └── config.toml            # Streamlit theme/UI configuration
@@ -84,8 +84,8 @@ Then open the local URL printed in your terminal (typically `http://localhost:85
 
 If you want to reproduce the EDA, preprocessing, or model training from scratch:
 
-1. Open and run **`preprocessing.ipynb`** to inspect the data and generate `Data/cleaned_data.csv`.
-2. Open and run **`model_original.ipynb`** to retrain, tune, and re-export the `.joblib` files in `models/`.
+1. Open and run **`eda.ipynb`** to inspect the data and generate `Data/cleaned_data.csv`.
+2. Open and run **`modeling.ipynb`** to retrain, tune, and re-export the `.joblib` files in `models/`.
 
 ---
 
