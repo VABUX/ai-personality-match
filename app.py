@@ -160,63 +160,81 @@ pipeline, label_encoder = load_model_artifacts()
 st.markdown(
     """
     <style>
-    @keyframes gradientShift {
-        0%   { background-position: 0% 50%; }
-        50%  { background-position: 100% 50%; }
-        100% { background-position: 0% 50%; }
-    }
     @keyframes floatOrbOne {
         0%, 100% { transform: translate(0px, 0px) scale(1); }
-        50%      { transform: translate(60px, 40px) scale(1.12); }
+        50%      { transform: translate(42px, 28px) scale(1.08); }
     }
     @keyframes floatOrbTwo {
         0%, 100% { transform: translate(0px, 0px) scale(1); }
-        50%      { transform: translate(-55px, -35px) scale(1.15); }
+        50%      { transform: translate(-38px, -26px) scale(1.1); }
     }
     header[data-testid="stHeader"] {
         background: transparent !important;
     }
     .stApp {
-        background: linear-gradient(-0deg, #5A89FB, #6258F4, #3A9EFF, #4570FE, transparent 50%);
-        background-size: 400% 400%;
-        animation: gradientShift 16s ease infinite;
+        background: #ffffff;
+        color: #1d1d1f;
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         overflow-x: hidden;
     }
     .stApp::before,
     .stApp::after {
         content: "";
         position: fixed;
-        width: 420px;
-        height: 420px;
+        width: 520px;
+        height: 520px;
         border-radius: 50%;
-        filter: blur(90px);
-        opacity: 0.35;
+        filter: blur(85px);
+        opacity: 0.55;
         pointer-events: none;
         z-index: 0;
     }
     .stApp::before {
-        background: radial-gradient(circle, #38bdf8, transparent 70%);
-        top: -90px;
-        left: -90px;
-        animation: floatOrbOne 12s ease-in-out infinite;
+        background: radial-gradient(circle, #fbcfe8 0%, rgba(251, 207, 232, 0) 70%);
+        top: -150px;
+        right: -120px;
+        animation: floatOrbOne 18s ease-in-out infinite;
     }
     .stApp::after {
-        background: radial-gradient(circle, #a855f7, transparent 70%);
-        bottom: -90px;
-        right: -90px;
-        animation: floatOrbTwo 14s ease-in-out infinite;
+        background: radial-gradient(circle, #e0e7ff 0%, rgba(224, 231, 255, 0) 70%);
+        bottom: -150px;
+        left: -130px;
+        animation: floatOrbTwo 22s ease-in-out infinite;
     }
     .block-container {
         position: relative;
         z-index: 1;
-        background: rgba(250, 250, 249, 0.95);
-        backdrop-filter: blur(12px);
-        border: 1px solid rgba(226, 232, 240, 0.8);
+        background: rgba(255, 255, 255, 0.88);
+        backdrop-filter: blur(14px);
+        border: 1px solid rgba(29, 29, 31, 0.09);
         border-radius: 18px;
         padding: 2.2rem 2.4rem !important;
         margin-top: 2rem;
         margin-bottom: 2rem;
-        box-shadow: 0 20px 50px rgba(15, 23, 42, 0.35);
+        box-shadow: 0 20px 56px rgba(15, 23, 42, 0.08), 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h1, h2, h3 {
+        color: #1d1d1f !important;
+        letter-spacing: -0.02em;
+    }
+    /* Unified pink highlight (#db2777) for primary actions, progress & radio inputs */
+    div[data-testid="stProgress"] > div > div > div > div {
+        background-color: #db2777 !important;
+    }
+    button[kind="primary"] {
+        background-color: #db2777 !important;
+        border-color: #db2777 !important;
+        color: #ffffff !important;
+        border-radius: 10px !important;
+        font-weight: 600 !important;
+    }
+    button[kind="primary"]:hover:not(:disabled) {
+        background-color: #be185d !important;
+        border-color: #be185d !important;
+    }
+    div[data-baseweb="radio"] input:checked + div {
+        border-color: #db2777 !important;
+        background-color: #db2777 !important;
     }
     </style>
     """,

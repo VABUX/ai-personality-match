@@ -70,3 +70,12 @@ mlruns/
 mlartifacts/
 mlflow.db
 mlflow.db-journal
+
+# Local executive summary & presentation (do not upload)
+reports/executive_summary.html
+reports/executive_summary.pdf
+reports/presentation.html
+reports/presentation.pdf
+
+# Local side analysis (do not upload)
+contradiction_analysis.ipynb
