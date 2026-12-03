@@ -72,15 +72,12 @@ mlartifacts/
 mlflow.db
 mlflow.db-journal
 
-# Local executive summary & presentation (do not upload)
-reports/executive_summary.html
-reports/executive_summary.pdf
-reports/presentation.html
-reports/presentation.pdf
-
 # Local side analysis (do not upload)
 contradiction_analysis.ipynb
 assets/eda_findings.png
 assets/target_vs_age.png
 assets/target_vs_gender.png
 assets/target_vs_hand.png
+
+# Reports folder (local only)
+reports/
