@@ -79,3 +79,7 @@ reports/presentation.pdf
 
 # Local side analysis (do not upload)
 contradiction_analysis.ipynb
+assets/eda_findings.png
+assets/target_vs_age.png
+assets/target_vs_gender.png
+assets/target_vs_hand.png
