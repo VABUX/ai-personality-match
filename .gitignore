@@ -54,6 +54,7 @@ Thumbs.db
 
 # Streamlit secrets (keep config.toml, ignore sensitive credentials)
 .streamlit/secrets.toml
+.streamlit/config.toml
 
 # Environment variables & secrets
 .env
