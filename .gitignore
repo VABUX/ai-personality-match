@@ -79,5 +79,6 @@ assets/target_vs_age.png
 assets/target_vs_gender.png
 assets/target_vs_hand.png
 
-# Reports folder (local only)
-reports/
+# Reports folder (local only; keep the empty folder so eda.ipynb can write to it)
+reports/*
+!reports/.gitkeep

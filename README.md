@@ -20,8 +20,8 @@ An end-to-end machine learning project that predicts a personality archetype fro
 ## How It Works
 
 ### 1. EDA & Cleaning — [`eda.ipynb`](eda.ipynb)
-- Loads `Data/data.csv` (item definitions and target rules in [`Data/codebook.txt`](Data/codebook.txt)).
-- Generates an automated profile report with `data_profiling` (saved locally to `reports/data_profile.html`).
+- Loads `Data/data.csv`.
+- Generates an automated profile report with `data_profiling` (saved to `reports/data_profile.html`).
 - Audits missing values, implicit zeros, the target and demographic distributions, age outliers, item correlations (finding the reverse-scored items `E4`, `E10`, `N2` and `N4`), duplicates, and straight-line responses.
 - Cleaning pipeline: drops exact duplicates, all-zero rows, straight-liners (`std == 0`), invalid ages (`< 13` or `> 100`), and rows missing `gender`/`hand`.
 - Exports `Data/cleaned_data.csv`.
@@ -56,8 +56,8 @@ An end-to-end machine learning project that predicts a personality archetype fro
 ├── eda.ipynb                  # EDA, data cleaning, and cleaned dataset export
 ├── modeling.ipynb             # Model screening, tuning, MLflow tracking, and export
 ├── requirements.txt           # Python dependencies
+├── reports/                   # Output folder for the profiling report (contents ignored)
 ├── Data/
-│   ├── codebook.txt           # Item text, scale (1–5), and target rules
 │   ├── data.csv               # Raw IPIP Big Five dataset
 │   └── cleaned_data.csv       # Output of eda.ipynb, input to modeling.ipynb
 ├── models/
@@ -71,7 +71,7 @@ An end-to-end machine learning project that predicts a personality archetype fro
                                # classification report, confusion matrix
 ```
 
-Local-only outputs are git-ignored: `reports/`, `mlruns/`, `mlartifacts/` and `mlflow.db`.
+Local-only outputs are git-ignored: the contents of `reports/` (the empty folder is kept via `reports/.gitkeep`), `mlruns/`, `mlartifacts/` and `mlflow.db`.
 
 ---
 
@@ -120,13 +120,9 @@ Then open the local URL shown in your terminal (usually `http://localhost:8501`)
 
 ## Re-running the Notebooks (Optional)
 
-1. Create the git-ignored output folder used by the profiling report:
-   ```bash
-   mkdir -p reports
-   ```
-2. Run **`eda.ipynb`** to explore the data and regenerate `Data/cleaned_data.csv`.
-3. Run **`modeling.ipynb`** to retrain and tune the models and re-export the `.joblib` files in `models/`.
-4. Browse the experiments in the MLflow UI:
+1. Run **`eda.ipynb`** to explore the data and regenerate `Data/cleaned_data.csv`.
+2. Run **`modeling.ipynb`** to retrain and tune the models and re-export the `.joblib` files in `models/`.
+3. Browse the experiments in the MLflow UI:
    ```bash
    mlflow ui --backend-store-uri sqlite:///mlflow.db
    ```
@@ -137,7 +133,7 @@ Then open the local URL shown in your terminal (usually `http://localhost:8501`)
 
 - **19 personality items** (`N1`–`N10`, `E1`, `E3`–`E5`, `E7`, `E9`–`E10`, `C4`, `A4`), each rated 1–5 (`1 = Disagree` to `5 = Agree`). Values are the raw answers; reverse-scored items are not flipped.
 - **3 demographic features:** `age`, `gender` (`Male`, `Female`, `Other`) and `hand` (`Right`, `Left`, `Both`).
-- **Target:** an archetype derived from OCEAN z-scores (full rules in `Data/codebook.txt`):
+- **Target:** an archetype derived from OCEAN z-scores:
   - `Resilient`: Neuroticism < −0.5
   - `Overcontroller`: Extraversion < −0.5 **and** Neuroticism > 0.5
   - `Undercontroller`: Conscientiousness < −0.2 **and** Agreeableness < −0.2
